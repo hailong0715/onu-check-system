@@ -1,0 +1,112 @@
+<view class="page home-page">
+  <view class="hero">
+    <view class="hero-copy">
+      <view class="brand"><text>猫检</text><text class="dot">·</text><text class="dark">宽带体检</text></view>
+      <view class="slogan">一分钟查出你家网为什么慢</view>
+      <view class="hero-features">
+        <view>✓ 光猫型号识别</view>
+        <view>✓ 性能参数查询</view>
+        <view>✓ 问题诊断建议</view>
+      </view>
+    </view>
+    <view class="onu-illustration">
+      <view class="onu-glow"></view>
+      <view class="big-onu">
+        <view class="antenna a1"></view>
+        <view class="antenna a2"></view>
+        <view class="antenna a3"></view>
+        <view class="onu-top"></view>
+        <view class="indicator-row">
+          <text></text><text></text><text></text><text></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card query-card">
+    <view class="search-row">
+      <view class="search-icon">⌕</view>
+      <input value="{{model}}" bindinput="onInput" placeholder="请输入光猫型号，例如：HS8145C" placeholder-class="input-placeholder" />
+      <button class="primary-btn query-btn" bindtap="goReport">立即查询</button>
+    </view>
+
+    <view class="section-title plan-title">选择你当前的宽带套餐</view>
+    <view class="plans">
+      <view wx:for="{{plans}}" wx:key="name" class="plan {{selectedPlan === item.name ? 'active' : ''}}" data-plan="{{item.name}}" bindtap="selectPlan">
+        <view class="plan-name">{{item.name}}</view>
+        <view class="plan-speed">{{item.speed}}</view>
+        <view wx:if="{{selectedPlan === item.name}}" class="check-dot">✓</view>
+      </view>
+    </view>
+    <view class="tip">☆ 温馨提示：选择宽带套餐能更准确地评估光猫是否匹配您的网速需求</view>
+  </view>
+
+  <view class="card score-card">
+    <view class="score-left">
+      <view class="section-title">体检评分</view>
+      <view class="gauge">
+      <view class="score-num">{{report.score}}<text>分</text></view>
+      </view>
+      <view class="level-pill">中等</view>
+      <view class="rank">超过全国 <text>{{report.percentile}}%</text> 的用户</view>
+    </view>
+    <view class="score-main">
+      <view class="device-row">
+        <view class="onu-thumb white-onu"></view>
+        <view>
+          <view class="model-name">{{report.model.model_name}}</view>
+          <view class="meta">{{report.model.brand}}｜{{report.model.carrier}}｜{{report.model.pon_type}}</view>
+        </view>
+        <view class="stamp">中等设备</view>
+      </view>
+      <view class="summary">{{report.summary}}</view>
+      <view class="metrics">
+        <view><text>当前套餐</text><strong>{{report.selectedPlan}}</strong></view>
+        <view><text>匹配结果</text><strong class="{{report.matchTone === 'green' ? 'green' : ''}}">{{report.matchResult}}</strong></view>
+        <view><text>推荐最高宽带</text><strong>{{report.maxRecommendPlan}}</strong></view>
+        <view><text>设备等级</text><strong>{{report.model.device_level}}级</strong></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card issues-card">
+    <view class="card-head">
+      <view class="section-title">发现的问题（3项）</view>
+      <view class="more" bindtap="goReport">查看详情 〉</view>
+    </view>
+    <view class="issue-list">
+      <view wx:for="{{issues}}" wx:key="title" class="issue {{item.tone}}">
+        <view class="warn">!</view>
+        <view>
+          <view class="issue-title">{{item.title}}</view>
+          <view class="issue-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card advice-card">
+    <view>
+      <view class="section-title">更换建议</view>
+      <view class="advice-text">{{report.model.replace_advice}}</view>
+    </view>
+    <view class="router-art"></view>
+    <view class="actions">
+      <button class="ghost-btn">查看推荐光猫</button>
+      <button class="primary-btn">如何更换光猫？</button>
+    </view>
+  </view>
+
+  <view class="card checks-card">
+    <view class="section-title">体检项目</view>
+    <view class="check-grid">
+      <view wx:for="{{checks}}" wx:key="name" class="check-item">
+        <view class="check-icon">{{item.icon}}</view>
+        <view class="check-name">{{item.name}}</view>
+        <view class="check-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="knowledge">☆ 小知识：百兆口会限制网速，千兆宽带需全千兆光猫才能跑满速率 〉</view>
+</view>

@@ -1,0 +1,27 @@
+<view class="page devices-page">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="*this" class="tab {{currentTab === index ? 'active' : ''}}" data-index="{{index}}" bindtap="selectTab">{{item}}</view>
+  </view>
+
+  <view wx:for="{{visibleDevices}}" wx:key="id" wx:for-index="deviceIndex" class="card device-card">
+    <view class="device-top">
+      <view class="device-img {{item.model.brand === '中兴' ? 'dark' : ''}}"></view>
+      <view class="device-info">
+        <view class="device-name">{{item.model.model_name}}</view>
+        <view class="muted">{{item.model.brand}}｜{{item.model.carrier}}｜{{item.model.pon_type}}</view>
+        <view class="detail">当前套餐：<text>{{item.selectedPlan}}</text></view>
+        <view class="detail">体检时间：{{item.createdAt}}</view>
+        <view class="detail">体检评分：<strong>{{item.score}}分</strong></view>
+      </view>
+      <view class="status {{deviceIndex < 2 ? 'on' : ''}}">{{deviceIndex < 2 ? '使用中' : '已更换'}}</view>
+    </view>
+    <view class="device-actions">
+      <view data-index="{{deviceIndex}}" bindtap="openReport">▤ 查看报告</view>
+      <view>⌘ 对比</view>
+      <view>⊙ 更多</view>
+    </view>
+  </view>
+
+  <button class="primary-btn add-btn">添加新设备</button>
+  <view class="hint">最多可添加10个设备</view>
+</view>

@@ -1,0 +1,82 @@
+<view class="page report-page">
+  <view class="device-hero">
+    <view class="router-white">
+      <view></view><view></view><view></view>
+    </view>
+    <view>
+      <view class="hero-model">{{report.model.model_name}}</view>
+      <view class="hero-meta">{{report.model.brand}}｜{{report.model.carrier}}｜{{report.model.pon_type}}</view>
+    </view>
+  </view>
+
+  <view class="card health-card">
+    <view class="ring">
+      <view class="score">{{report.score}}<text>分</text></view>
+      <view class="total">总分100分</view>
+    </view>
+    <view class="health-copy">
+      <view class="section-title">宽带健康评分 <text class="tag tag-{{report.scoreTone}}">{{report.scoreLevel}}</text></view>
+      <view class="muted desc">超过全国 {{report.percentile}}% 的用户，当前套餐 {{report.selectedPlan}}。</view>
+    </view>
+  </view>
+
+  <view class="card conclusion-card">
+    <view class="title-line blue">✹ 一句话结论</view>
+    <view class="conclusion">{{report.summary}}</view>
+  </view>
+
+  <view class="card match-card">
+    <view class="title-line blue">▣ 当前宽带匹配结果</view>
+    <view class="match-body">
+      <view class="match-box plan">
+        <text>当前宽带套餐</text>
+        <strong>{{report.selectedPlan}}</strong>
+      </view>
+      <view class="arrow">→</view>
+      <view class="match-box result {{report.matchTone}}">
+        <text>匹配结果</text>
+        <strong>{{report.matchResult}}</strong>
+        <view class="sad">⌒</view>
+      </view>
+    </view>
+    <view class="muted match-desc">该光猫推荐最高宽带为{{report.maxRecommendPlan}}，{{report.model.replace_advice}}</view>
+  </view>
+
+  <view class="card problems-card">
+    <view class="title-line red">▲ 发现的问题（{{issues.length}}项）</view>
+    <view class="problem" wx:for="{{issues}}" wx:key="title">
+      <view class="problem-icon {{item.tone}}">{{item.icon}}</view>
+      <view class="problem-main">
+        <view class="problem-title">{{item.title}}</view>
+        <view class="muted problem-desc">{{item.desc}}</view>
+      </view>
+      <view class="level {{item.tone}}">{{item.level}}</view>
+    </view>
+  </view>
+
+  <view class="card replace-card">
+    <view class="replace-copy">
+      <view class="title-line green">▣ 更换建议</view>
+      <view class="replace-title">{{report.matchTone === 'green' ? '继续使用' : '建议升级'}}</view>
+      <view class="replace-desc">{{report.model.replace_advice}}</view>
+    </view>
+    <view class="router-black"></view>
+    <view class="replace-actions">
+      <button class="ghost-btn" bindtap="saveFavorite">收藏当前光猫</button>
+      <button class="primary-btn">如何更换光猫？</button>
+    </view>
+  </view>
+
+  <view class="card params-card">
+    <view class="params-head" bindtap="toggleParams">
+      <view class="title-line blue">▣ 参数详情</view>
+      <view class="chev">{{expanded ? '⌃' : '⌄'}}</view>
+    </view>
+    <view wx:if="{{expanded}}" class="param-grid">
+      <view wx:for="{{params}}" wx:key="label" class="param-item">
+        <text>{{item.label}}</text>
+        <strong>{{item.value}}</strong>
+      </view>
+    </view>
+  </view>
+</view>

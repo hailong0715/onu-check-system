@@ -1,0 +1,146 @@
+.devices-page {
+  background: #f6f8fc;
+}
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: -24rpx -24rpx 24rpx;
+  padding: 22rpx 24rpx 0;
+  background: #f6f8fc;
+}
+
+.tab {
+  height: 72rpx;
+  text-align: center;
+  color: #4f5d75;
+  font-size: 25rpx;
+  border-bottom: 3rpx solid transparent;
+}
+
+.tab.active {
+  color: #1764ef;
+  font-weight: 800;
+  border-bottom-color: #1764ef;
+}
+
+.device-card {
+  margin-bottom: 22rpx;
+  padding: 26rpx 24rpx 0;
+}
+
+.device-top {
+  position: relative;
+  display: flex;
+  gap: 24rpx;
+}
+
+.device-img {
+  position: relative;
+  flex: 0 0 116rpx;
+  height: 82rpx;
+  margin-top: 8rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(135deg, #fff, #e8ecf4);
+  box-shadow: 0 10rpx 18rpx rgba(38, 52, 77, 0.12);
+}
+
+.device-img.dark {
+  background: linear-gradient(#545961, #171b22);
+}
+
+.device-img.dark::before,
+.device-img.dark::after {
+  content: "";
+  position: absolute;
+  top: -4rpx;
+  width: 8rpx;
+  height: 66rpx;
+  border-radius: 6rpx;
+  background: #171b22;
+}
+
+.device-img.dark::before { left: 26rpx; }
+.device-img.dark::after { left: 76rpx; }
+
+.device-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 96rpx;
+}
+
+.device-name {
+  font-size: 29rpx;
+  font-weight: 900;
+}
+
+.device-info .muted {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+}
+
+.detail {
+  margin-top: 13rpx;
+  color: #64728c;
+  font-size: 22rpx;
+}
+
+.detail text {
+  color: #21324f;
+}
+
+.detail strong {
+  color: #fb6f00;
+}
+
+.status {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 38rpx;
+  padding: 0 14rpx;
+  line-height: 38rpx;
+  color: #657186;
+  font-size: 20rpx;
+  border-radius: 10rpx;
+  background: #edf1f7;
+}
+
+.status.on {
+  color: #1764ef;
+  background: #e7f0ff;
+}
+
+.device-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 28rpx;
+  border-top: 1rpx solid #edf1f7;
+}
+
+.device-actions view {
+  height: 78rpx;
+  color: #526078;
+  font-size: 22rpx;
+  text-align: center;
+  line-height: 78rpx;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8rpx;
+  line-height: normal;
+}
+
+.hint {
+  margin-top: 22rpx;
+  text-align: center;
+  color: #8a96aa;
+  font-size: 22rpx;
+}

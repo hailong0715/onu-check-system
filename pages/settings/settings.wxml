@@ -1,0 +1,42 @@
+<view class="page settings-page">
+  <view class="group-title">账号与安全</view>
+  <view class="card setting-card">
+    <view class="row">
+      <view>微信头像</view>
+      <view class="row-right"><view class="mini-avatar"></view>〉</view>
+    </view>
+    <view class="row"><view>昵称</view><view class="row-right">网速追求者 〉</view></view>
+    <view class="row"><view>微信号</view><view class="row-right">未绑定 〉</view></view>
+    <view class="row"><view>手机号</view><view class="row-right">138****8888 〉</view></view>
+    <view class="row"><view>修改密码</view><view class="row-right">〉</view></view>
+  </view>
+
+  <view class="group-title">偏好设置</view>
+  <view class="card setting-card">
+    <view class="row" bindtap="chooseDefaultPlan"><view>默认宽带套餐</view><view class="row-right">{{defaultPlan}} 〉</view></view>
+    <view class="row switch-row" data-key="smart" bindtap="toggle">
+      <view><view>智能推荐开关</view><text>根据体检结果推荐更合适的设备</text></view>
+      <view class="switch {{smart ? 'on' : ''}}"><view></view></view>
+    </view>
+    <view class="row switch-row" data-key="notify" bindtap="toggle">
+      <view><view>消息通知</view><text>接收体检提醒、优惠等通知</text></view>
+      <view class="switch {{notify ? 'on' : ''}}"><view></view></view>
+    </view>
+    <view class="row switch-row" data-key="personalized" bindtap="toggle">
+      <view><view>个性化推荐</view><text>根据使用习惯优化推荐内容</text></view>
+      <view class="switch {{personalized ? 'on' : ''}}"><view></view></view>
+    </view>
+  </view>
+
+  <view class="group-title">其他</view>
+  <view class="card setting-card">
+    <view class="row"><view>清除缓存</view><view class="row-right">12.5MB 〉</view></view>
+    <view class="row"><view>检查更新</view><view class="row-right">V1.2.0 〉</view></view>
+    <view class="row"><view>关于我们</view><view class="row-right">〉</view></view>
+    <view class="row"><view>用户协议</view><view class="row-right">〉</view></view>
+    <view class="row"><view>隐私政策</view><view class="row-right">〉</view></view>
+    <view class="row"><view>撤回隐私授权</view><view class="row-right">〉</view></view>
+  </view>
+
+  <button class="logout danger">退出登录</button>
+</view>

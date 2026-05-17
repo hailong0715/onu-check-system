@@ -1,0 +1,47 @@
+<view class="page mine-page">
+  <view class="profile-card">
+    <view class="profile-row">
+      <view class="avatar">
+        <view class="avatar-face"></view>
+      </view>
+      <view>
+        <view class="nickname">网速追求者 <text>LV2</text></view>
+        <view class="profile-desc">让每一步宽带都物尽其用</view>
+      </view>
+    </view>
+    <view class="stats">
+      <view><strong>{{stats.reports}}</strong><text>体检次数</text></view>
+      <view><strong>{{stats.favorites}}</strong><text>收藏设备</text></view>
+      <view><strong>{{stats.advices}}</strong><text>更换建议</text></view>
+    </view>
+  </view>
+
+  <view class="member-card">
+    <view class="crown">♛</view>
+    <view>
+      <view class="member-title">开通会员，享更多权益</view>
+      <view class="member-desc">查看更多会员特权</view>
+    </view>
+    <button>立即开通</button>
+  </view>
+
+  <view class="card panel">
+    <view class="section-title">我的工具</view>
+    <view class="tool-grid">
+      <view wx:for="{{tools}}" wx:key="name" class="tool-item" data-url="{{item.url}}" bindtap="openItem">
+        <view class="tool-icon">{{item.icon}}</view>
+        <view>{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card panel service-panel">
+    <view class="section-title">我的服务</view>
+    <view wx:for="{{services}}" wx:key="name" class="service-item" data-url="{{item.url}}" bindtap="openItem">
+      <view><text>{{item.icon}}</text>{{item.name}}</view>
+      <view class="arrow">〉</view>
+    </view>
+  </view>
+
+  <button class="logout">退出登录</button>
+</view>

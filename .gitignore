@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# WeChat devtools local/private config
+project.private.config.json
+
+# Local design/reference files, not required for runtime
+*.png
+requirement.md
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build/cache output
+dist/
+miniprogram_npm/
